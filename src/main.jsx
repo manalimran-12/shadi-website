@@ -5,19 +5,14 @@ import './style.css'
 
 const mapQuery = encodeURIComponent(wedding.venue + ', ' + wedding.address)
 
-function Envelope({ onOpen, opening, onFinish }) {
+function Envelope({ onOpen, opening }) {
   return (
-    <div className={'cover' + (opening ? ' opening' : '')}
-      onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget) onFinish()
-      }}>
+    <div className="cover">
       <p className="eyebrow cover-label">The Barat invitation</p>
       <button className="envelope" type="button" aria-label="Open the wedding invitation"
         aria-disabled={opening} onClick={onOpen}>
-        <span className="envelope-back" />
-        <span className="letter"><span>N <i>&amp;</i> A</span><small>1 January 2027</small></span>
         <span className="pocket" />
-        <span className="flap" />
+        <span className="flap"><span className="flap-face" /><span className="flap-lining" /></span>
         <span className="ribbon band" />
         <span className="ribbon bow bow-left" />
         <span className="ribbon bow bow-right" />
@@ -99,7 +94,7 @@ function App() {
 
   useEffect(() => {
     if (phase !== 'opening') return
-    const timeout = window.setTimeout(() => setPhase('open'), 2600)
+    const timeout = window.setTimeout(() => setPhase('open'), 3750)
     return () => window.clearTimeout(timeout)
   }, [phase])
 
@@ -118,10 +113,12 @@ function App() {
     <>
       <audio ref={audio} src={wedding.music} preload="auto" loop
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-      {phase !== 'open' && <Envelope onOpen={open} opening={phase === 'opening'} onFinish={() => setPhase('open')} />}
-      <main inert={phase !== 'open'} className={phase === 'open' ? 'unsealed' : ''}>
-        <section className="hero">
-          <div className="hero-inner">
+      <main>
+        <section className={'hero ' + phase}>
+          {phase !== 'open' && <Envelope onOpen={open} opening={phase === 'opening'} />}
+          <div className="hero-inner" inert={phase !== 'open'} onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget && event.animationName === 'card-reveal') setPhase('open')
+          }}>
             <p className="eyebrow">Together with their families</p>
             <h1 ref={title} tabIndex={-1}>{wedding.bride}<em>&amp;</em>{wedding.groom}</h1>
             <p className="invitation">request the pleasure of your company<br />at their Barat celebration</p>
@@ -130,24 +127,26 @@ function App() {
             <a href="#celebration" className="subtle-link">View celebration details</a>
           </div>
         </section>
-        <section className="section verse">
-          <blockquote lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</blockquote>
-          <p className="translation">Among His signs is that He created spouses for you from among yourselves, so that you may find tranquillity in them. He placed affection and mercy between you. In this are signs for people who reflect.</p>
-          <a className="eyebrow subtle-link" href="https://quran.com/30/21" target="_blank" rel="noreferrer">Surah Ar-Rum 30:21</a>
-        </section>
-        <section className="section celebration" id="celebration">
-          <p className="eyebrow">Friday · 1 January 2027</p>
-          <h2>The Barat</h2>
-          {wedding.time && <p>{wedding.time}</p>}
-          <h3>{wedding.venue}</h3>
-          <p>{wedding.address}</p>
-          <iframe className="map" title={'Google Maps · ' + wedding.venue}
-            src={'https://maps.google.com/maps?q=' + mapQuery + '&z=16&output=embed'}
-            loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
-          <a className="pill" href={wedding.directions} target="_blank" rel="noreferrer">Get directions</a>
-        </section>
-        <RSVP />
-        <footer><span>N &amp; A</span><p>1 January 2027</p></footer>
+        <div inert={phase !== 'open'}>
+          <section className="section verse">
+            <blockquote lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</blockquote>
+            <p className="translation">Among His signs is that He created spouses for you from among yourselves, so that you may find tranquillity in them. He placed affection and mercy between you. In this are signs for people who reflect.</p>
+            <a className="eyebrow subtle-link" href="https://quran.com/30/21" target="_blank" rel="noreferrer">Surah Ar-Rum 30:21</a>
+          </section>
+          <section className="section celebration" id="celebration">
+            <p className="eyebrow">Friday · 1 January 2027</p>
+            <h2>The Barat</h2>
+            {wedding.time && <p>{wedding.time}</p>}
+            <h3>{wedding.venue}</h3>
+            <p>{wedding.address}</p>
+            <iframe className="map" title={'Google Maps · ' + wedding.venue}
+              src={'https://maps.google.com/maps?q=' + mapQuery + '&z=16&output=embed'}
+              loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+            <a className="pill" href={wedding.directions} target="_blank" rel="noreferrer">Get directions</a>
+          </section>
+          <RSVP />
+          <footer><span>N &amp; A</span><p>1 January 2027</p></footer>
+        </div>
       </main>
       {phase === 'open' && <button className="sound" type="button" aria-pressed={playing}
         onClick={() => playing ? audio.current.pause() : playMusic()}>
