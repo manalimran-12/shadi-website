@@ -85,6 +85,33 @@ function App() {
   const [playing, setPlaying] = useState(false)
   const audio = useRef(null)
   const title = useRef(null)
+  const hero = useRef(null)
+
+  useEffect(() => {
+    if (phase !== 'open') return
+    const scene = hero.current
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    const paint = () => {
+      frame = 0
+      const distance = Math.min(Math.max(-scene.getBoundingClientRect().top, 0), scene.clientHeight)
+      scene.style.setProperty('--garden-shift', motion.matches ? '0px' : distance * .22 + 'px')
+      scene.style.setProperty('--flowers-shift', motion.matches ? '0px' : -distance * .12 + 'px')
+    }
+    const update = () => {
+      if (!frame) frame = requestAnimationFrame(paint)
+    }
+    paint()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    motion.addEventListener('change', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      motion.removeEventListener('change', update)
+    }
+  }, [phase])
 
   useEffect(() => {
     document.body.classList.toggle('sealed', phase !== 'open')
@@ -114,7 +141,9 @@ function App() {
       <audio ref={audio} src={wedding.music} preload="auto" loop
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <main>
-        <section className={'hero ' + phase}>
+        <section className={'hero ' + phase} ref={hero} id="wedding">
+          <div className="garden-scene" aria-hidden="true"><div className="garden-distance" /><div className="garden-light" /></div>
+          <div className="garden-flowers" aria-hidden="true" />
           {phase !== 'open' && <Envelope onOpen={open} opening={phase === 'opening'} />}
           <div className="hero-inner" inert={phase !== 'open'} onAnimationEnd={(event) => {
             if (event.target === event.currentTarget && event.animationName === 'card-reveal') setPhase('open')
@@ -122,27 +151,34 @@ function App() {
             <p className="eyebrow">Together with their families</p>
             <h1 ref={title} tabIndex={-1}>{wedding.bride}<em>&amp;</em>{wedding.groom}</h1>
             <p className="invitation">request the pleasure of your company<br />at their Barat celebration</p>
-            <div className="ornament" aria-hidden="true">✦</div>
+
             <p className="eyebrow date">{wedding.date}</p>
-            <a href="#celebration" className="subtle-link">View celebration details</a>
+            <a href="#blessing" className="scroll-link">Scroll to explore<span aria-hidden="true" /></a>
           </div>
         </section>
         <div inert={phase !== 'open'}>
-          <section className="section verse">
+          <nav className="wedding-nav" aria-label="Wedding navigation">
+            <a className="monogram" href="#wedding" aria-label="Back to the wedding opening">N <i>&amp;</i> A</a>
+            <div><a href="#blessing">Blessing</a><a href="#celebration">Barat</a><a href="#rsvp">RSVP</a></div>
+          </nav>
+          <section className="section verse" id="blessing">
+            <div className="verse-content">
             <blockquote lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</blockquote>
             <p className="translation">Among His signs is that He created spouses for you from among yourselves, so that you may find tranquillity in them. He placed affection and mercy between you. In this are signs for people who reflect.</p>
             <a className="eyebrow subtle-link" href="https://quran.com/30/21" target="_blank" rel="noreferrer">Surah Ar-Rum 30:21</a>
+            </div>
           </section>
           <section className="section celebration" id="celebration">
-            <p className="eyebrow">Friday · 1 January 2027</p>
+            <div className="event-copy"><p className="eyebrow">Friday · 1 January 2027</p>
             <h2>The Barat</h2>
             {wedding.time && <p>{wedding.time}</p>}
             <h3>{wedding.venue}</h3>
             <p>{wedding.address}</p>
+            <a className="pill" href={wedding.directions} target="_blank" rel="noreferrer">Get directions</a>
+            </div>
             <iframe className="map" title={'Google Maps · ' + wedding.venue}
               src={'https://maps.google.com/maps?q=' + mapQuery + '&z=16&output=embed'}
               loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
-            <a className="pill" href={wedding.directions} target="_blank" rel="noreferrer">Get directions</a>
           </section>
           <RSVP />
           <footer><span>N &amp; A</span><p>1 January 2027</p></footer>

@@ -198,3 +198,70 @@ footer p { margin: .2rem 0 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important }
 }
+
+/* The garden fills the opening scene; separate foreground flowers move closer to the viewer. */
+.hero { padding: 0; overflow: clip; background: #e9c6b8 }
+.hero.closed::before, .hero.opening::before { z-index: 1 }
+.garden-scene, .garden-distance, .garden-light, .garden-flowers { position: absolute; inset: 0; pointer-events: none }
+.garden-scene { overflow: hidden }
+.garden-distance {
+  background: #d2ad99 url('/courtyard.jpg') center 54% / cover no-repeat;
+  transform: translate3d(0,var(--garden-shift,0px),0) scale(1.045);
+}
+.garden-light {
+  background: radial-gradient(ellipse 43% 76% at 50% 46%, #fff2dcf0 0%,#fff1dcbb 40%,#ffe9d655 72%,transparent),
+              linear-gradient(0deg,#392f2636,transparent 28%);
+}
+.garden-flowers {
+  z-index: 2; inset: auto auto -4% -3%; width: min(36vw, 560px); aspect-ratio: 1.36;
+  background: url('/roses.png') bottom left / contain no-repeat;
+  filter: drop-shadow(5px 15px 12px #42252752);
+  transform: translate3d(0,var(--flowers-shift,0px),0);
+}
+.closed .garden-flowers { visibility: hidden }
+.opening .garden-flowers { animation: flower-arrival 3.55s both }
+@keyframes flower-arrival { 0%,48% { opacity: 0; transform: translate3d(-7%,11%,0) scale(1.15) } 100% { opacity: 1; transform: none } }
+.hero-inner {
+  width: 100%; min-height: 100svh; padding: clamp(3rem,10vh,7rem) 5vw;
+  background: none; box-shadow: none; outline: none;
+}
+.hero-inner .eyebrow { color: #543633 }
+h1 { max-width: 13ch; font-size: clamp(3.45rem,6.4vw,7.1rem); color: #4c2a30; font-weight: 500; margin: .25em auto .15em; text-shadow: 0 1px 18px #fff0dd91 }
+h1 em { margin: .06em auto .12em; font-weight: 400; font-size: .53em }
+.hero .invitation { margin: .6em 0 .3em; color: #3c292b }
+.hero .date { margin: .8em 0 1.6em }
+.scroll-link { display: grid; justify-items: center; gap: 10px; color: #462b2c; font-weight: 600; text-decoration: none; font-size: .9rem }
+.scroll-link span { width: 1px; height: 28px; background: currentColor }
+.wedding-nav { position: sticky; top: 0; z-index: 4; padding: .8rem max(5vw,18px); background: #fbf4eefa; border-bottom: 1px solid #d9c4b6; display: flex; align-items: center; justify-content: space-between }
+.wedding-nav div { display: flex; gap: clamp(1rem,4vw,3rem) }
+.wedding-nav a { text-decoration: none; font-size: .95rem }
+.wedding-nav a:hover { text-decoration: underline; text-underline-offset: .35em }
+.wedding-nav .monogram { font: 500 1.65rem var(--serif); color: #693d47 }
+.section { scroll-margin-top: 4rem }
+.verse { position: relative; isolation: isolate; overflow: hidden; color: #fce6d1; background: radial-gradient(ellipse at 50% 0%,#754a4b,#472e37 62%,#35292e); padding-block: clamp(5rem,11vw,10rem) }
+.verse::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--art) center / cover; mix-blend-mode: soft-light; opacity: .23 }
+.verse blockquote { color: #fff0dc }
+.verse .translation { margin-block: 1.4rem 2rem }
+.verse .subtle-link { text-decoration-color: #c9a38b }
+.celebration { display: grid; grid-template-columns: 1fr 1.15fr; gap: 6vw; align-items: center; text-align: left; padding-inline: max(7vw,24px); background: #fcf6ef }
+.celebration h2 { margin: .15em 0 .45em }
+.celebration h3 { font-size: clamp(1.8rem,3vw,2.8rem) }
+.celebration .map { width: 100%; max-width: 700px; height: clamp(300px,32vw,465px); margin: 0; border-radius: 48% 48% 3px 3px; border: 4px double #bea58f; box-shadow: 0 20px 48px #694b4524 }
+.rsvp { background: linear-gradient(90deg,#fbefe6aa,#f9eae1eb 30% 70%,#fbefe6aa), var(--art) center / cover }
+.rsvp form { gap: 1.3rem }
+.sound { z-index: 5 }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .verse-content,.event-copy,.rsvp form { animation: unfold-section linear both; animation-timeline: view(); animation-range: entry 0% entry 85% }
+    @keyframes unfold-section { from { opacity: .3; transform: perspective(1100px) translateY(34px) rotateX(5deg) } to { opacity: 1; transform: none } }
+  }
+}
+@media (max-width: 680px) {
+  .garden-distance { background-position: 49% center }
+  .garden-light { background: radial-gradient(ellipse at 50% 43%,#fff1dded 0%,#fff1ddc4 48%,#ffe9d635 78%,transparent) }
+  .garden-flowers { width: 41vw; bottom: -1% }
+  .hero-inner { padding-inline: 6vw }
+  .hero-inner .eyebrow { font-size: .875rem; letter-spacing: .12em }
+  .celebration { grid-template-columns: 1fr; gap: 2rem }
+  .celebration .map { height: 320px }
+}
