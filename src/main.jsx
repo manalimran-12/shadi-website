@@ -135,6 +135,47 @@ function App() {
     return () => window.clearTimeout(timeout)
   }, [phase])
 
+  useEffect(() => {
+    if (phase !== 'open') return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const elements = [...document.querySelectorAll('.reveal, .palace-panorama')]
+    const scene = hero.current
+    let frame = 0
+    let currentScroll = window.scrollY
+
+    function paint() {
+      frame = 0
+      const difference = window.scrollY - currentScroll
+      currentScroll += difference * .16
+      const progress = motion.matches ? 0 : Math.min(1, Math.max(0, currentScroll / scene.offsetHeight))
+      scene.style.setProperty('--scene-depth', progress)
+      for (const element of elements) {
+        const bounds = element.getBoundingClientRect()
+        const entry = Math.max(0, Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight * .6)))
+        const depth = motion.matches ? 0 : 1 - entry
+        element.style.setProperty('--lift', depth * 55 + 'px')
+        element.style.setProperty('--tilt', depth * 7 + 'deg')
+        element.style.setProperty('--visibility', motion.matches ? 1 : .3 + entry * .7)
+        const travel = motion.matches ? 0 : (window.innerHeight / 2 - bounds.top - bounds.height / 2) * .08
+        element.style.setProperty('--travel', Math.max(-60, Math.min(60, travel)) + 'px')
+      }
+      if (Math.abs(difference) > .2) frame = requestAnimationFrame(paint)
+    }
+    function update() {
+      if (!frame) frame = requestAnimationFrame(paint)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    motion.addEventListener('change', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      motion.removeEventListener('change', update)
+    }
+  }, [phase])
+
   function playMusic() {
     audio.current.volume = 0.18
     audio.current.play().catch(() => setPlaying(false))
@@ -150,13 +191,20 @@ function App() {
     <>
       <audio ref={audio} src={wedding.music} preload="auto" loop
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <div className={'experience ' + phase}>
+      {phase !== 'open' && <Envelope onOpen={open} opening={phase === 'opening'} />}
+      {phase === 'open' && (
+          <nav className="wedding-nav" aria-label="Wedding navigation">
+            <a className="monogram" href="#wedding" aria-label="Back to the wedding opening">N <i>&amp;</i> A</a>
+            <div><a href="#date">Date</a><a href="#celebration">Evening</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></div>
+          </nav>
+      )}
       <main>
         <section className={'hero ' + phase} ref={hero} id="wedding">
-          <div className="palace-frame" aria-hidden="true" />
-          {phase !== 'open' && <Envelope onOpen={open} opening={phase === 'opening'} />}
-          <div className="hero-inner" inert={phase !== 'open'} onAnimationEnd={(event) => {
-            if (event.target === event.currentTarget && event.animationName === 'card-reveal') setPhase('open')
-          }}>
+          <div className="hero-landscape" aria-hidden="true"><div className="palace-scene" /></div>
+          <div className="flower-layer flowers-left" aria-hidden="true" />
+          <div className="flower-layer flowers-right" aria-hidden="true" />
+          <div className="hero-inner" inert={phase !== 'open'}>
             <p className="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
             <p className="eyebrow">Together with their families</p>
             <h1 ref={title} tabIndex={-1}><span>{wedding.bride}</span><em>&amp;</em><span>{wedding.groom}</span></h1>
@@ -167,10 +215,7 @@ function App() {
           </div>
         </section>
         <div inert={phase !== 'open'}>
-          <nav className="wedding-nav" aria-label="Wedding navigation">
-            <a className="monogram" href="#wedding" aria-label="Back to the wedding opening">N <i>&amp;</i> A</a>
-            <div><a href="#date">The date</a><a href="#celebration">The evening</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></div>
-          </nav>
+
           <section className="section verse" id="blessing">
             <div className="verse-content reveal">
             <p className="eyebrow">In His love &amp; mercy</p>
@@ -202,7 +247,7 @@ function App() {
               </article>
             </div>
           </section>
-          <div className="palace-panorama" role="img" aria-label="Watercolour palace gardens with peacocks" />
+          <div className="palace-panorama" role="img" aria-label="Watercolour palace gardens with peacocks"><div /></div>
           <section className="section venue" id="venue">
             <div className="venue-copy reveal">
               <p className="eyebrow">The setting for our celebration</p>
@@ -226,6 +271,7 @@ function App() {
           <footer><span>N <i>&amp;</i> A</span><p>Karachi · 1 January 2027</p></footer>
         </div>
       </main>
+      </div>
       {phase === 'open' && <button className="sound" type="button" aria-pressed={playing}
         onClick={() => playing ? audio.current.pause() : playMusic()}>
         <span aria-hidden="true">♫</span> {playing ? 'Pause music' : 'Play music'}
