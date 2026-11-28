@@ -10,5 +10,8 @@ export const wedding = {
   address: 'D-52, Block N, North Nazimabad Town, Karachi',
   directions: 'https://maps.app.goo.gl/8qtUGkzySmNou82VA',
   rsvpWhatsApp: '923007005347',
-  music: import.meta.env.BASE_URL + 'quiet-garden.wav',
+  // Drop your own copy of the instrumental "Lover" into public/ with this name.
+  // Until it's there, the site falls back to the original soft piece.
+  music: import.meta.env.BASE_URL + 'lover-instrumental.mp3',
+  musicFallback: import.meta.env.BASE_URL + 'quiet-garden.wav',
 }

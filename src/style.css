@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap');
 :root {
   --paper: #fffaf2;
   --blush: #f3e3df;
@@ -27,15 +27,15 @@ p { line-height: 1.8 }
 h1,h2,h3 { font-family: var(--serif); font-weight: 500 }
 h2 { font-size: clamp(3rem,5.6vw,5rem); line-height: 1.05; margin: .3em 0 .45em; text-wrap: balance }
 h3 { font-size: clamp(1.9rem,3vw,2.6rem); line-height: 1.15; margin: .6em 0 }
-.hero { min-height: 100svh; position: relative; isolation: isolate; text-align: center; background: #fffaf2; overflow: clip }
-.hero-landscape { position: absolute; inset: auto 0 0; height: 46%; z-index: -1; overflow: hidden; }
-.palace-scene { position: absolute; inset: -12% -3%; background: url('/pastel-palace.jpg') center 65% / cover no-repeat; transform: translate3d(0,calc(var(--scene-depth,0) * 105px),0) scale(calc(1 + var(--scene-depth,0) * .08)); will-change: transform }
-.hero-landscape::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#fffaf2, #fffaf2aa 12%,transparent 38%) }
-.hero-inner { min-height: max(100svh,850px); max-width: 1050px; margin: auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 7.5rem 5vw 24rem; transform: translate3d(0,calc(var(--scene-depth,0) * -65px),0); }
-.flower-layer { position: absolute; bottom: -3%; width: clamp(160px,23vw,390px); aspect-ratio: 1.48; background: url('/roses.png') center / contain no-repeat; opacity: .8; pointer-events: none; z-index: 2; filter: saturate(.65); }
-.flowers-left { left: -7%; transform: translate3d(0,calc(var(--scene-depth,0) * -95px),0) rotate(12deg) }
-.flowers-right { right: -7%; transform: translate3d(0,calc(var(--scene-depth,0) * -70px),0) scaleX(-1) rotate(8deg) }
-.bismillah { font: 1.8rem 'Noto Naskh Arabic',serif; margin: 0 0 .9rem; color: var(--rose) }
+/* Opening view: the names sit on warm paper, the palace illustration rises beneath them. */
+.hero { min-height: 100svh; position: relative; isolation: isolate; text-align: center; background: radial-gradient(ellipse 70% 55% at 50% 0%,#fbe9e3 0%,#fffaf2 70%); overflow: clip; display: flex; flex-direction: column }
+.hero-landscape { position: relative; z-index: -1; flex: 1 0 auto; width: 100%; aspect-ratio: 3; margin-top: -9vw; overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0%,#000 26%); mask-image: linear-gradient(transparent 0%,#000 26%) }
+.palace-scene { position: absolute; inset: 0 0 -4%; background: url('/pastel-palace.jpg') center bottom / cover no-repeat; transform: translate3d(0,calc(var(--scene-depth,0) * 70px),0) scale(calc(1.02 + var(--scene-depth,0) * .06)); will-change: transform }
+.hero-landscape::after { content: ''; position: absolute; inset: auto 0 0; height: 14%; background: linear-gradient(#fffaf200,#fffaf2) }
+.hero-inner { max-width: 1050px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; padding: 6.5rem 5vw 0; transform: translate3d(0,calc(var(--scene-depth,0) * -45px),0); }
+.flower-layer { display: none }
+.bismillah { font: italic 1.35rem/1.45 var(--serif); margin: 0 0 1.1rem; color: var(--rose); letter-spacing: .01em }
+.bismillah::after { content: ''; display: block; width: 56px; height: 1px; margin: 1rem auto 0; background: linear-gradient(90deg,transparent,var(--gold),transparent) }
 .hero-inner .eyebrow { font-size: .875rem; letter-spacing: .12em }
 h1 { font-size: clamp(3.1rem,4.5vw,4.8rem); line-height: .98; letter-spacing: -.03em; margin: .3em 0 .2em; text-wrap: balance }
 h1 span { display: block }
@@ -86,8 +86,7 @@ h1:focus { outline: none }
 .verse { background: var(--sage); text-align: center; position: relative; overflow: hidden }
 .verse-content { max-width: 800px; margin: auto; position: relative; z-index: 1 }
 .verse h2 { margin-bottom: 2.5rem }
-blockquote[lang=ar] { font: clamp(1.7rem,3.4vw,2.5rem)/2 'Noto Naskh Arabic',serif; color: #32564e; margin: 0 auto 2rem }
-.translation { max-width: 650px; margin: 0 auto 2rem; font: italic 1.35rem/1.65 var(--serif) }
+.translation { max-width: 720px; margin: 0 auto 2.2rem; font: italic clamp(1.6rem,2.8vw,2.2rem)/1.55 var(--serif); color: #32564e; text-wrap: balance }
 .subtle-link { text-decoration-color: var(--gold); text-underline-offset: .4em }
 .save-date { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; align-items: center; background: #fffaf2 }
 .date-copy { text-align: center }
@@ -112,8 +111,8 @@ blockquote[lang=ar] { font: clamp(1.7rem,3.4vw,2.5rem)/2 'Noto Naskh Arabic',ser
 .event-time { font: 5rem var(--serif); margin: 0; color: var(--rose) }
 .event-time span { font: .875rem 'DM Sans',sans-serif; padding-left: .5rem; letter-spacing: .1em }
 .event time { display: inline-block; font-size: .875rem; border-top: 1px solid #ae927077; padding-top: 1rem; margin-top: 1rem }
-.palace-panorama { position: relative; overflow: clip; background: #fffaf2; aspect-ratio: 3.2; }
-.palace-panorama > div { position: absolute; inset: -20% 0; background: url('/pastel-palace.jpg') center / cover no-repeat; transform: translate3d(0,var(--travel,0px),0) scale(1.03); will-change: transform }
+.palace-panorama { position: relative; overflow: clip; background: linear-gradient(#f2e3de,#edf0e6); aspect-ratio: 3; }
+.palace-panorama > div { position: absolute; inset: -6% 0; background: url('/pastel-garden.jpg') center / cover no-repeat; transform: translate3d(0,var(--travel,0px),0) scale(1.04); will-change: transform; -webkit-mask-image: linear-gradient(transparent,#000 18%,#000 82%,transparent); mask-image: linear-gradient(transparent,#000 18%,#000 82%,transparent) }
 .venue { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6vw; align-items: center; background: #edf0e6 }
 .venue h3 { max-width: 420px }
 .venue-date { font-size: .875rem; margin-bottom: 2rem }
@@ -138,14 +137,13 @@ footer p { font-size: .875rem; letter-spacing: .08em }
 .reveal { opacity: var(--visibility,1); transform: perspective(1200px) translate3d(0,var(--lift,0px),0) rotateX(var(--tilt,0deg)); transform-origin: center bottom; transition: transform .45s var(--ease),opacity .45s var(--ease); }
 @keyframes nav-arrive { from { opacity: 0; transform: translateY(-100%) } to { opacity: 1; transform: none } }
 @media(max-width:680px) {
-  .hero-inner { min-height: max(100svh,850px); padding: 7.5rem 7vw 20rem }
-  .hero-landscape { height: 37% }
-  .palace-scene { background-position: center; background-size: auto 100% }
-  .flower-layer { width: 170px; bottom: -1% }
+  .hero-inner { padding: 6rem 7vw 0 }
+  .hero-landscape { aspect-ratio: 1.15; margin-top: -14vw }
+  .palace-scene { background-position: 50% bottom }
   h1 { font-size: clamp(2.55rem,9.5vw,3.7rem) }
   h1 span:last-child { font-size: .84em; line-height: 1.05 }
   .hero-inner .eyebrow { font-size: .875rem; letter-spacing: .06em; }
-  .bismillah { font-size: 1.25rem; margin-bottom: .5rem }
+  .bismillah { font-size: 1.15rem; margin-bottom: .6rem }
   .invitation { font-size: 1.25rem; margin: .7rem 0 }
   .date { padding: .6rem 0; margin: .7rem 0 }
   .scroll-link { font-size: .875rem }
@@ -160,11 +158,10 @@ footer p { font-size: .875rem; letter-spacing: .08em }
   .schedule { grid-template-columns: 1fr }
   .event { padding: 2rem 0 }
   .event + .event { border-left: 0; border-top: 1px solid #ae927055 }
-  .palace-panorama { aspect-ratio: 1.7 }
+  .palace-panorama { aspect-ratio: 1.4 }
   .calendar { max-width: 360px }
 }
 @media(prefers-reduced-motion:reduce) {
-  .hero-inner,.palace-scene,.flower-layer,.reveal,.palace-panorama > div { transform: none !important; opacity: 1 !important }
-  .flowers-right { transform: scaleX(-1) !important }
+  .hero-inner,.palace-scene,.reveal,.palace-panorama > div { transform: none !important; opacity: 1 !important }
   *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
 }

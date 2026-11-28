@@ -190,6 +190,13 @@ function App() {
   return (
     <>
       <audio ref={audio} src={wedding.music} preload="auto" loop
+        onError={(event) => {
+          const fallback = new URL(wedding.musicFallback, location.href).href
+          if (event.currentTarget.src !== fallback) {
+            event.currentTarget.src = fallback
+            if (phase !== 'closed') playMusic()
+          }
+        }}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <div className={'experience ' + phase}>
       {phase !== 'open' && <Envelope onOpen={open} opening={phase === 'opening'} />}
@@ -201,11 +208,8 @@ function App() {
       )}
       <main>
         <section className={'hero ' + phase} ref={hero} id="wedding">
-          <div className="hero-landscape" aria-hidden="true"><div className="palace-scene" /></div>
-          <div className="flower-layer flowers-left" aria-hidden="true" />
-          <div className="flower-layer flowers-right" aria-hidden="true" />
           <div className="hero-inner" inert={phase !== 'open'}>
-            <p className="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <p className="bismillah">In the name of Allah,<br />the Most Gracious, the Most Merciful</p>
             <p className="eyebrow">Together with their families</p>
             <h1 ref={title} tabIndex={-1}><span>{wedding.bride}</span><em>&amp;</em><span>{wedding.groom}</span></h1>
             <p className="invitation">request the pleasure of your company<br />at their Barat celebration</p>
@@ -213,6 +217,7 @@ function App() {
             <p className="eyebrow date">{wedding.date}</p>
             <a href="#blessing" className="scroll-link">Scroll to explore<span aria-hidden="true" /></a>
           </div>
+          <div className="hero-landscape" aria-hidden="true"><div className="palace-scene" /></div>
         </section>
         <div inert={phase !== 'open'}>
 
@@ -220,8 +225,7 @@ function App() {
             <div className="verse-content reveal">
             <p className="eyebrow">In His love &amp; mercy</p>
             <h2>A blessed beginning</h2>
-            <blockquote lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</blockquote>
-            <p className="translation">Among His signs is that He created spouses for you from among yourselves, so that you may find tranquillity in them. He placed affection and mercy between you. In this are signs for people who reflect.</p>
+            <blockquote className="translation">“And among His signs is that He created for you spouses from among yourselves, so that you may find tranquillity in them; and He placed between you affection and mercy.”</blockquote>
             <a className="eyebrow subtle-link" href="https://quran.com/30/21" target="_blank" rel="noreferrer">Surah Ar-Rum 30:21</a>
             </div>
           </section>
@@ -247,7 +251,7 @@ function App() {
               </article>
             </div>
           </section>
-          <div className="palace-panorama" role="img" aria-label="Watercolour palace gardens with peacocks"><div /></div>
+          <div className="palace-panorama" role="img" aria-label="Watercolour jasmine pergola and rose garden"><div /></div>
           <section className="section venue" id="venue">
             <div className="venue-copy reveal">
               <p className="eyebrow">The setting for our celebration</p>
