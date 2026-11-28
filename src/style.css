@@ -245,6 +245,9 @@ h1 em { margin: .06em auto .12em; font-weight: 400; font-size: .53em }
 .verse .subtle-link { text-decoration-color: #c9a38b }
 .celebration { display: grid; grid-template-columns: 1fr 1.15fr; gap: 6vw; align-items: center; text-align: left; padding-inline: max(7vw,24px); background: #fcf6ef }
 .celebration h2 { margin: .15em 0 .45em }
+.schedule { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; list-style: none; padding: .85rem 0; margin: 0 0 1.5rem; border-block: 1px solid #bea58f; width: fit-content }
+.schedule li { display: grid; gap: .18rem }
+.schedule time { font-weight: 600; white-space: nowrap }
 .celebration h3 { font-size: clamp(1.8rem,3vw,2.8rem) }
 .celebration .map { width: 100%; max-width: 700px; height: clamp(300px,32vw,465px); margin: 0; border-radius: 48% 48% 3px 3px; border: 4px double #bea58f; box-shadow: 0 20px 48px #694b4524 }
 .rsvp { background: linear-gradient(90deg,#fbefe6aa,#f9eae1eb 30% 70%,#fbefe6aa), var(--art) center / cover }

@@ -55,6 +55,7 @@ function RSVP() {
   return (
     <section className="section rsvp" id="rsvp">
       <h2>Kindly reply</h2>
+      <p>RSVP via WhatsApp to the bride’s father.</p>
       <form onSubmit={prepare} onChange={() => { setMessage(''); setStatus('') }}>
         <label>Your name<input name="name" autoComplete="name" required maxLength={100} /></label>
         <label>Will you attend?
@@ -171,7 +172,11 @@ function App() {
           <section className="section celebration" id="celebration">
             <div className="event-copy"><p className="eyebrow">Friday · 1 January 2027</p>
             <h2>The Barat</h2>
-            {wedding.time && <p>{wedding.time}</p>}
+            <ul className="schedule" aria-label="Barat timings">
+              {wedding.schedule.map(({ label, time, dateTime }) => (
+                <li key={label}>{label} <time dateTime={dateTime}>{time}</time></li>
+              ))}
+            </ul>
             <h3>{wedding.venue}</h3>
             <p>{wedding.address}</p>
             <a className="pill" href={wedding.directions} target="_blank" rel="noreferrer">Get directions</a>
