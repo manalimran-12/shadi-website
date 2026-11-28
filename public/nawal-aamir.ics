@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nawal and Aamir//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:nawal-aamir-20270101@wedding-invitation
+DTSTAMP:20261128T000000Z
+DTSTART:20270101T150000Z
+SUMMARY:Nawal & Aamir — Barat
+LOCATION:Samanzar Luxury Banquet\, D-52 Block N\, North Nazimabad\, Karachi
+DESCRIPTION:Arrival at 8 PM. Dinner at 10 PM. All times in Karachi.
+END:VEVENT
+END:VCALENDAR

@@ -8,18 +8,53 @@ const mapQuery = encodeURIComponent(wedding.venue + ', ' + wedding.address)
 function Envelope({ onOpen, opening }) {
   return (
     <div className="cover">
-      <div className="curtain curtain-left" aria-hidden="true" />
-      <div className="curtain curtain-right" aria-hidden="true" />
-      <div className="cover-content">
-        <p className="eyebrow">The wedding celebration of</p>
-        <div className="cover-monogram" aria-hidden="true">N<i>&amp;</i>A</div>
-        <p className="cover-names">Nawal &amp; Aamir</p>
-        <p className="cover-date">01 · 01 · 2027</p>
-        <button className="open-invitation" type="button" disabled={opening} onClick={onOpen}>
-          {opening ? 'Opening invitation' : 'Open invitation'}
-        </button>
-      </div>
+      <div className="envelope-lining" aria-hidden="true" />
+      <div className="envelope-flap" aria-hidden="true" />
+      <div className="envelope-pocket" aria-hidden="true" />
+      <div className="cover-heading"><p className="eyebrow">A wedding invitation</p><p>Nawal &amp; Aamir</p></div>
+      <button className="open-invitation seal" type="button" aria-label="Open the wedding invitation" disabled={opening} onClick={onOpen}>
+        <span>N<i>&amp;</i>A</span>
+      </button>
+      <p className="cover-caption">With love, we invite you<br /><span>Tap the seal to open</span></p>
     </div>
+  )
+}
+
+function SaveTheDate() {
+  const celebration = new Date('2027-01-01T20:00:00+05:00').getTime()
+  const [now, setNow] = useState(Date.now())
+  useEffect(() => {
+    const interval = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(interval)
+  }, [])
+  const remaining = Math.max(0, Math.floor((celebration - now) / 1000))
+  const units = [
+    ['Days', Math.floor(remaining / 86400)],
+    ['Hours', Math.floor(remaining / 3600) % 24],
+    ['Minutes', Math.floor(remaining / 60) % 60],
+    ['Seconds', remaining % 60],
+  ]
+  return (
+    <section className="section save-date" id="date">
+      <div className="date-copy reveal">
+        <p className="eyebrow">A new year. A beautiful beginning.</p>
+        <h2>Save the date</h2>
+        <p className="section-intro">Join us as we begin a lifetime together,<br />surrounded by the people we love.</p>
+        {remaining > 0 ? <div className="countdown" aria-label="Time until the Barat">
+          {units.map(([label, value]) => <div key={label}><strong>{String(value).padStart(2, '0')}</strong><span>{label}</span></div>)}
+        </div> : <p className="section-intro">With love, Nawal &amp; Aamir</p>}
+        <a className="pill" href={import.meta.env.BASE_URL + 'nawal-aamir.ics'} download>Add to calendar</a>
+      </div>
+      <div className="calendar reveal" aria-label="January 2027, wedding on Friday the first">
+        <p className="calendar-month">January <span>2027</span></p>
+        <div className="calendar-grid" aria-hidden="true">
+          {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => <span className="weekday" key={'day' + i}>{day}</span>)}
+          {Array.from({ length: 4 }, (_, i) => <span key={'empty' + i} />)}
+          {Array.from({ length: 31 }, (_, i) => <span className={i === 0 ? 'wedding-day' : ''} key={i}>{i + 1}</span>)}
+        </div>
+        <p className="calendar-caption">Friday, the first of January</p>
+      </div>
+    </section>
   )
 }
 
@@ -96,12 +131,12 @@ function App() {
 
   useEffect(() => {
     if (phase !== 'opening') return
-    const timeout = window.setTimeout(() => setPhase('open'), 3000)
+    const timeout = window.setTimeout(() => setPhase('open'), 4200)
     return () => window.clearTimeout(timeout)
   }, [phase])
 
   function playMusic() {
-    audio.current.volume = 0.4
+    audio.current.volume = 0.18
     audio.current.play().catch(() => setPlaying(false))
   }
 
@@ -117,7 +152,7 @@ function App() {
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <main>
         <section className={'hero ' + phase} ref={hero} id="wedding">
-          <div className="silk-backdrop" aria-hidden="true" />
+          <div className="palace-frame" aria-hidden="true" />
           {phase !== 'open' && <Envelope onOpen={open} opening={phase === 'opening'} />}
           <div className="hero-inner" inert={phase !== 'open'} onAnimationEnd={(event) => {
             if (event.target === event.currentTarget && event.animationName === 'card-reveal') setPhase('open')
@@ -134,33 +169,61 @@ function App() {
         <div inert={phase !== 'open'}>
           <nav className="wedding-nav" aria-label="Wedding navigation">
             <a className="monogram" href="#wedding" aria-label="Back to the wedding opening">N <i>&amp;</i> A</a>
-            <div><a href="#blessing">Blessing</a><a href="#celebration">Barat</a><a href="#rsvp">RSVP</a></div>
+            <div><a href="#date">The date</a><a href="#celebration">The evening</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></div>
           </nav>
           <section className="section verse" id="blessing">
-            <div className="verse-content">
+            <div className="verse-content reveal">
+            <p className="eyebrow">In His love &amp; mercy</p>
+            <h2>A blessed beginning</h2>
             <blockquote lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</blockquote>
             <p className="translation">Among His signs is that He created spouses for you from among yourselves, so that you may find tranquillity in them. He placed affection and mercy between you. In this are signs for people who reflect.</p>
             <a className="eyebrow subtle-link" href="https://quran.com/30/21" target="_blank" rel="noreferrer">Surah Ar-Rum 30:21</a>
             </div>
           </section>
+          <SaveTheDate />
           <section className="section celebration" id="celebration">
-            <div className="event-copy"><p className="eyebrow">Friday · 1 January 2027</p>
-            <h2>The Barat</h2>
-            <ul className="schedule" aria-label="Barat timings">
-              {wedding.schedule.map(({ label, time, dateTime }) => (
-                <li key={label}>{label} <time dateTime={dateTime}>{time}</time></li>
-              ))}
-            </ul>
-            <h3>{wedding.venue}</h3>
-            <p>{wedding.address}</p>
-            <a className="pill" href={wedding.directions} target="_blank" rel="noreferrer">Get directions</a>
+            <div className="reveal">
+              <p className="eyebrow">Friday · 1 January 2027</p>
+              <h2>An evening to remember</h2>
+              <p className="section-intro">The Barat celebration of Nawal &amp; Aamir</p>
+            </div>
+            <div className="schedule">
+              <article className="event reveal">
+                <p className="event-time">8<span>PM</span></p>
+                <h3>The arrival</h3>
+                <p>Join our families as we gather<br />to celebrate the bride and groom.</p>
+                <time dateTime="2027-01-01T20:00:00+05:00">Arrival at 8:00 PM</time>
+              </article>
+              <article className="event reveal">
+                <p className="event-time">10<span>PM</span></p>
+                <h3>Dinner together</h3>
+                <p>An evening of warm wishes,<br />shared stories, and a celebratory meal.</p>
+                <time dateTime="2027-01-01T22:00:00+05:00">Dinner at 10:00 PM</time>
+              </article>
+            </div>
+          </section>
+          <div className="palace-panorama" role="img" aria-label="Watercolour palace gardens with peacocks" />
+          <section className="section venue" id="venue">
+            <div className="venue-copy reveal">
+              <p className="eyebrow">The setting for our celebration</p>
+              <h2>Meet us here</h2>
+              <h3>{wedding.venue}</h3>
+              <p>{wedding.address}</p>
+              <p className="venue-date">1 January 2027 · Arrival at 8:00 PM</p>
+              <a className="pill" href={wedding.directions} target="_blank" rel="noreferrer">Open Google Maps</a>
             </div>
             <iframe className="map" title={'Google Maps · ' + wedding.venue}
               src={'https://maps.google.com/maps?q=' + mapQuery + '&z=16&output=embed'}
               loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
           </section>
           <RSVP />
-          <footer><span>N &amp; A</span><p>1 January 2027</p></footer>
+          <section className="section closing">
+            <div className="reveal"><p className="eyebrow">With love &amp; gratitude</p>
+            <h2>Your presence is a blessing</h2>
+            <p className="section-intro">Please keep us in your duas as we begin this new chapter.<br />We look forward to sharing this beautiful evening with you.</p>
+            <p className="signature">Nawal &amp; Aamir</p></div>
+          </section>
+          <footer><span>N <i>&amp;</i> A</span><p>Karachi · 1 January 2027</p></footer>
         </div>
       </main>
       {phase === 'open' && <button className="sound" type="button" aria-pressed={playing}
