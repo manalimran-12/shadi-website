@@ -117,27 +117,37 @@ h1:focus { outline: none }
 .venue h3 { max-width: 420px }
 .venue-date { font-size: .875rem; margin-bottom: 2rem }
 .map { width: 100%; height: 420px; border: 1px solid #9b9d81; border-radius: 45% 45% 0 0; filter: saturate(.65); background: #e3e4d7 }
-.rsvp { text-align: center; background: #fffaf2 }
-.rsvp h2 { max-width: 730px; margin-inline: auto }
-.rsvp > p { color: #635a4e }
-form,.reply { display: grid; width: min(100%,520px); gap: 1.4rem; margin: 2.5rem auto 0 }
-label { display: grid; gap: .6rem; text-align: left; font-size: 1rem }
-input,select,textarea { width: 100%; padding: .9rem 1rem; border: 1px solid #9f9d8788; background: #fffcf8; color: #375b55; border-radius: 2px }
-select { appearance: none; background-image: linear-gradient(45deg,transparent 50%,#5b7563 50%),linear-gradient(135deg,#5b7563 50%,transparent 50%); background-position: calc(100% - 21px) 50%,calc(100% - 16px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.5rem }
-input:disabled { opacity: .4 }
-textarea { resize: vertical }
-.rsvp [role=status]:empty { display: none }
+.sisters-welcome { text-align: center; background: #fffaf2 }
+.sisters-welcome > div { max-width: 800px; margin-inline: auto }
+.sisters-welcome h2 { max-width: 720px; margin-inline: auto }
+.sisters-welcome .section-intro { color: var(--rose) }
+.welcome-note { max-width: 650px; margin: 1.5rem auto 0; }
+.awaiting { margin-top: 3rem; color: var(--rose) }
+.sisters-signature { font: italic clamp(2rem,4vw,3rem)/1.4 var(--serif); margin: .6rem 0 }
+.sisters-signature span { display: inline-block; white-space: nowrap }
+.sisters-signature i { color: var(--gold); padding-inline: .3em }
+.host-caption { font-size: .875rem; margin-top: .6rem }
+.parents { font: 500 clamp(1.5rem,2.5vw,2rem)/1.2 var(--serif); margin: .5rem 0 .3rem }
+.parents span { display: inline-block }
+.parents i { color: var(--rose); padding-inline: .35em }
+.invitation-request { max-width: 600px }
+h1 .joining { font-size: .32em; line-height: 2; letter-spacing: .02em }
 .closing { background: #f3e5e0; text-align: center }
 .closing h2 { max-width: 700px; margin-inline: auto }
 .signature { font: italic 2.6rem var(--serif); color: var(--rose); margin: 2rem 0 0 }
 footer { text-align: center; background: #e6eade; padding: 2.5rem 1rem 5rem; border-top: 1px solid #c3b08d66 }
 footer span { font: 2.5rem var(--serif) }
 footer p { font-size: .875rem; letter-spacing: .08em }
+footer .creator-credit { width: fit-content; max-width: 90%; margin: 1.8rem auto 0; padding-top: 1rem; border-top: 1px solid #a0834c55; font: italic 1.1rem/1.5 var(--serif); color: var(--rose); letter-spacing: 0 }
 .sound { position: fixed; bottom: max(14px,env(safe-area-inset-bottom)); right: max(14px,env(safe-area-inset-right)); z-index: 12; border: 1px solid #a5a58d; background: #fffcf5f5; color: #375b55; padding: .75rem 1rem; font-size: .875rem; border-radius: 30px; box-shadow: 0 3px 16px #4d674a12 }
 .reveal { opacity: var(--visibility,1); transform: perspective(1200px) translate3d(0,var(--lift,0px),0) rotateX(var(--tilt,0deg)); transform-origin: center bottom; transition: transform .45s var(--ease),opacity .45s var(--ease); }
 @keyframes nav-arrive { from { opacity: 0; transform: translateY(-100%) } to { opacity: 1; transform: none } }
 @media(max-width:680px) {
   .hero-inner { padding: 6rem 7vw 0 }
+  .sisters-signature span { display: block }
+  .sisters-signature i { display: block; font-size: .7em; line-height: 1.2 }
+  .parents span { display: block }
+  .parents i { display: block; font-size: .8em; line-height: 1.4 }
   .hero-landscape { aspect-ratio: 1.15; margin-top: -14vw }
   .palace-scene { background-position: 50% bottom }
   h1 { font-size: clamp(2.55rem,9.5vw,3.7rem) }
@@ -149,7 +159,7 @@ footer p { font-size: .875rem; letter-spacing: .08em }
   .scroll-link { font-size: .875rem }
   .wedding-nav { padding-inline: 16px }
   .wedding-nav .monogram { font-size: 1.5rem }
-  .wedding-nav div { gap: .9rem }
+  .wedding-nav div { gap: clamp(.5rem,2.5vw,.9rem) }
   .wedding-nav a { font-size: .875rem }
   .save-date,.venue { grid-template-columns: 1fr; gap: 3rem }
   .venue { text-align: center }

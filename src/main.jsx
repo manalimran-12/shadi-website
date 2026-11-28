@@ -39,10 +39,10 @@ function SaveTheDate() {
       <div className="date-copy reveal">
         <p className="eyebrow">A new year. A beautiful beginning.</p>
         <h2>Save the date</h2>
-        <p className="section-intro">Join us as we begin a lifetime together,<br />surrounded by the people we love.</p>
+        <p className="section-intro">Join our family as we celebrate our daughter’s wedding<br />and the beginning of Nawal and Aamir’s life together.</p>
         {remaining > 0 ? <div className="countdown" aria-label="Time until the Barat">
           {units.map(([label, value]) => <div key={label}><strong>{String(value).padStart(2, '0')}</strong><span>{label}</span></div>)}
-        </div> : <p className="section-intro">With love, Nawal &amp; Aamir</p>}
+        </div> : <p className="section-intro">With love from the bride’s family</p>}
         <a className="pill" href={import.meta.env.BASE_URL + 'nawal-aamir.ics'} download>Add to calendar</a>
       </div>
       <div className="calendar reveal" aria-label="January 2027, wedding on Friday the first">
@@ -54,63 +54,6 @@ function SaveTheDate() {
         </div>
         <p className="calendar-caption">Friday, the first of January</p>
       </div>
-    </section>
-  )
-}
-
-function RSVP() {
-  const [message, setMessage] = useState('')
-  const [status, setStatus] = useState('')
-  function prepare(event) {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const name = String(data.get('name')).trim()
-    if (!name) {
-      event.currentTarget.elements.name.focus()
-      setStatus('Please enter your name.')
-      return
-    }
-    const attending = data.get('attendance') === 'yes'
-    const count = Number(data.get('guests'))
-    const guestCount = count === 1 ? '1 guest' : count + ' guests'
-    setMessage('Barat RSVP for Nawal & Aamir — ' + name + '. ' +
-      (attending ? 'Joyfully accepts (' + guestCount + ').' : 'Regretfully declines.'))
-    setStatus('')
-  }
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(message)
-      setStatus('Copied. Paste your reply into a message to the hosts.')
-    } catch {
-      setStatus('Select and copy your reply from the box above.')
-    }
-  }
-  return (
-    <section className="section rsvp" id="rsvp">
-      <p className="eyebrow">We look forward to celebrating with you</p>
-      <h2>The pleasure of your company</h2>
-      <p>RSVP via WhatsApp to the bride’s father.</p>
-      <form onSubmit={prepare} onChange={() => { setMessage(''); setStatus('') }}>
-        <label>Your name<input name="name" autoComplete="name" required maxLength={100} /></label>
-        <label>Will you attend?
-          <select name="attendance" required defaultValue="" onChange={(event) => {
-            event.currentTarget.form.elements.guests.disabled = event.currentTarget.value !== 'yes'
-          }}>
-            <option value="" disabled>Select your reply</option>
-            <option value="yes">Joyfully accepts</option>
-            <option value="no">Regretfully declines</option>
-          </select>
-        </label>
-        <label>Guests including you<input name="guests" type="number" min="1" step="1" defaultValue="1" disabled required /></label>
-        <button className="pill" type="submit">Prepare RSVP</button>
-      </form>
-      {message && <div className="reply">
-        <label>Your RSVP message<textarea readOnly value={message} rows={3} /></label>
-        {wedding.rsvpWhatsApp
-          ? <a className="pill" href={'https://wa.me/' + wedding.rsvpWhatsApp + '?text=' + encodeURIComponent(message)} target="_blank" rel="noreferrer">Send on WhatsApp</a>
-          : <button className="pill" onClick={copy}>Copy reply to send to the hosts</button>}
-      </div>}
-      <p role="status">{status}</p>
     </section>
   )
 }
@@ -203,16 +146,16 @@ function App() {
       {phase === 'open' && (
           <nav className="wedding-nav" aria-label="Wedding navigation">
             <a className="monogram" href="#wedding" aria-label="Back to the wedding opening">N <i>&amp;</i> A</a>
-            <div><a href="#date">Date</a><a href="#celebration">Evening</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></div>
+            <div><a href="#date">Date</a><a href="#celebration">Evening</a><a href="#venue">Venue</a><a href="#welcome">Welcome</a></div>
           </nav>
       )}
       <main>
         <section className={'hero ' + phase} ref={hero} id="wedding">
           <div className="hero-inner" inert={phase !== 'open'}>
             <p className="bismillah">In the name of Allah,<br />the Most Gracious, the Most Merciful</p>
-            <p className="eyebrow">Together with their families</p>
-            <h1 ref={title} tabIndex={-1}><span>{wedding.bride}</span><em>&amp;</em><span>{wedding.groom}</span></h1>
-            <p className="invitation">request the pleasure of your company<br />at their Barat celebration</p>
+            <p className="parents"><span>{wedding.father}</span><i>&amp;</i><span>{wedding.mother}</span></p>
+            <p className="invitation invitation-request">request the pleasure of your company<br />at the Barat celebration of their beloved daughter</p>
+            <h1 ref={title} tabIndex={-1}><span>{wedding.bride}</span><em className="joining">with</em><span>{wedding.groom}</span></h1>
 
             <p className="eyebrow date">{wedding.date}</p>
             <a href="#blessing" className="scroll-link">Scroll to explore<span aria-hidden="true" /></a>
@@ -240,7 +183,7 @@ function App() {
               <article className="event reveal">
                 <p className="event-time">8<span>PM</span></p>
                 <h3>The arrival</h3>
-                <p>Join our families as we gather<br />to celebrate the bride and groom.</p>
+                <p>Join the family as we gather<br />to celebrate the bride and groom.</p>
                 <time dateTime="2027-01-01T20:00:00+05:00">Arrival at 8:00 PM</time>
               </article>
               <article className="event reveal">
@@ -265,14 +208,26 @@ function App() {
               src={'https://maps.google.com/maps?q=' + mapQuery + '&z=16&output=embed'}
               loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
           </section>
-          <RSVP />
+          <section className="section sisters-welcome" id="welcome">
+            <div className="reveal">
+              <p className="eyebrow">A welcome from the bride’s sisters</p>
+              <h2>We can’t wait to welcome you</h2>
+              <p className="section-intro">Our sister’s wedding is a celebration close to our hearts,<br />and having you with us will make it even more special.</p>
+              <p className="welcome-note">We look forward to greeting you, sharing the joy,<br />and celebrating Nawal and Aamir’s beautiful beginning together.</p>
+              <p className="eyebrow awaiting">Eagerly awaiting your arrival</p>
+              <p className="sisters-signature"><span>{wedding.sisters[0]}</span> <i>&amp;</i> <span>{wedding.sisters[1]}</span></p>
+              <p className="host-caption">Sisters of the bride · Your hosts for the evening</p>
+            </div>
+          </section>
           <section className="section closing">
             <div className="reveal"><p className="eyebrow">With love &amp; gratitude</p>
             <h2>Your presence is a blessing</h2>
-            <p className="section-intro">Please keep us in your duas as we begin this new chapter.<br />We look forward to sharing this beautiful evening with you.</p>
-            <p className="signature">Nawal &amp; Aamir</p></div>
+            <p className="section-intro">Please keep Nawal and Aamir in your duas as they begin this new chapter.<br />Our family looks forward to sharing this beautiful evening with you.</p>
+            <p className="signature">With love, the bride’s family</p></div>
           </section>
-          <footer><span>N <i>&amp;</i> A</span><p>Karachi · 1 January 2027</p></footer>
+          <footer><span>N <i>&amp;</i> A</span><p>Karachi · 1 January 2027</p>
+            <p className="creator-credit">Website created with love by the bride’s sister</p>
+          </footer>
         </div>
       </main>
       </div>
