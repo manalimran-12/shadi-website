@@ -10,5 +10,5 @@ export const wedding = {
   address: 'D-52, Block N, North Nazimabad Town, Karachi',
   directions: 'https://maps.app.goo.gl/8qtUGkzySmNou82VA',
   rsvpWhatsApp: '923007005347',
-  music: import.meta.env.BASE_URL + 'waltz.wav',
+  music: import.meta.env.BASE_URL + 'evening-vows.wav',
 }

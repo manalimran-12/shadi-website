@@ -1,270 +1,118 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap');
 
 :root {
-  color: #513532;
-  background: #f9f0e8;
-  font-family: 'Manrope', sans-serif;
-  font-synthesis: none;
+  font-family: 'DM Sans', sans-serif;
+  color: #352723;
+  background: #240d13;
   --serif: 'Cormorant Garamond', Georgia, serif;
-  --rose: #763f4a;
-  --glide: cubic-bezier(.22,.7,.22,1);
-  --art: url('/botanical.jpg');
+  --gold: #d5b77c;
+  --ivory: #f6eee0;
+  --wine: #42131f;
+  --ease: cubic-bezier(.22,.61,.36,1);
+  font-synthesis: none;
 }
 * { box-sizing: border-box }
+html { scroll-behavior: smooth }
 body { margin: 0 }
 body.sealed { overflow: hidden }
-button, input, select, textarea { font: inherit }
+button, input, textarea, select { font: inherit }
 button, a { -webkit-tap-highlight-color: transparent }
-button, a.pill { cursor: pointer }
+button { cursor: pointer }
 a { color: inherit }
-:focus-visible { outline: 2px solid #91495d; outline-offset: 5px }
-html { scroll-behavior: smooth }
-p { line-height: 1.75 }
-.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .875rem; font-weight: 700 }
-
-/* The invitation sits between the envelope lining and its front pocket. */
-.cover {
-  position: fixed; z-index: 3; inset: 0;
-  perspective: 125vmax; pointer-events: none;
-}
-.envelope {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  padding: 0; border: 0; background: none; color: inherit;
-  transform-style: preserve-3d; pointer-events: auto;
-}
-.envelope:focus-visible { outline-offset: -7px }
-.envelope > span { position: absolute; display: block; pointer-events: none }
-.cover-label, .tap {
-  position: absolute; z-index: 2; left: 50%; width: max-content; max-width: 92%;
-  transform: translateX(-50%); text-align: center; margin: 0;
-}
-.cover-label { top: max(9%, env(safe-area-inset-top)) }
-.tap {
-  top: 73%; padding: .3em .9em; border-radius: 99px;
-  background: #f8e4df; font: italic 500 clamp(1.25rem, 3.5vw, 1.6rem) var(--serif);
-}
-.pocket {
-  z-index: 1; inset: 0;
-  transform: translateZ(2px);
-  clip-path: polygon(0 15%, 50% 57%, 100% 15%, 100% 100%, 0 100%);
-  background: linear-gradient(155deg, #ffe6dd70, transparent 60%),
-              linear-gradient(115deg, #f4d5cf, #e3b1ae);
-}
-.pocket::before, .pocket::after {
-  content: ''; position: absolute; inset: 0;
-}
-.pocket::before {
-  clip-path: polygon(0 15%, 51% 57%, 0 100%);
-  background: linear-gradient(125deg,#f8e0d8,#e7b9b4);
-}
-.pocket::after {
-  clip-path: polygon(0 100%,49.8% 54%,50.2% 54%,100% 100%);
-  background: linear-gradient(175deg,#c18482 8%,#e7bab3 58%,#f0cfc6);
-}
-.flap {
-  z-index: 2; inset: 0 0 auto; height: 59%; transform-origin: top center;
-  transform: translateZ(4px); transform-style: preserve-3d;
-}
-.flap-face, .flap-lining {
-  position: absolute; inset: 0; backface-visibility: hidden;
-  clip-path: polygon(0 0,100% 0,100% 26%,53% 98%,50% 100%,47% 98%,0 26%);
-}
-.flap-face {
-  background: linear-gradient(163deg,#ffe9df5c,#f0ccc1ad 68%,#cb9189c9), var(--art) center 31% / cover, #ecc8c2;
-}
-.flap-lining {
-  transform: rotateY(180deg);
-  background: linear-gradient(180deg,#743d4285,#f4cfba30), var(--art) center bottom / cover, #eabbb0;
-}
-.ribbon {
-  z-index: 3; --ribbon-depth: 8px;
-  background: linear-gradient(174deg,#a76373,#d492a0 18%,#f3bdc6 32%,#d58e9d 53%,#a86472 79%,#df9caa);
-  box-shadow: inset 0 0 0 1px #fdf0e65c,0 4px 8px #63333a26;
-}
-.band { top: 54%; width: 100%; left: 0; height: clamp(25px, 7.4%, 75px); transform: translateZ(var(--ribbon-depth)) }
-.bow { top: 49%; width: clamp(60px, 17vw, 175px); height: clamp(35px, 10vh, 94px); transform-origin: 100% 90% }
-.bow-left { right: 50%; border-radius: 52% 68% 15% 53%; transform: translateZ(14px) rotate(19deg) }
-.bow-right { left: 50%; border-radius: 68% 52% 53% 15%; transform-origin: 0 90%; transform: translateZ(14px) rotate(-19deg) }
-.tail { top: 57.5%; width: clamp(22px, 6vw, 64px); height: clamp(45px, 15vh, 120px); transform-origin: 50% 0; clip-path: polygon(0 0,100% 0,100% 100%,50% 83%,0 100%) }
-.tail-left { right: 48%; transform: translateZ(12px) rotate(31deg) }
-.tail-right { left: 48%; transform: translateZ(12px) rotate(-32deg) }
-.seal {
-  z-index: 4; left: 50%; top: 57.5%; translate: -50% -50%; transform: translateZ(21px);
-  width: clamp(70px, 15vw, 116px); aspect-ratio: 1; display: grid !important; grid-auto-flow: column;
-  place-content: center; align-items: center; gap: 1px; border-radius: 48% 52% 49% 51% / 55% 48% 52% 45%;
-  background: radial-gradient(circle,#edb9b0 52%,#b77670 54%,#f1c2b8 57%,#cc9186 63%,#bf857b 75%);
-  color: #733d3f; text-shadow: 0 1px #ffd8cc;
-  box-shadow: 0 6px 10px #61343870, inset 0 2px 4px #fff1dc99;
-  font: 600 clamp(24px, 5vw, 37px) var(--serif); transition: scale .35s var(--glide);
-}
-.seal span { font-style: italic; font-size: .72em }
-.closed .envelope:hover .seal, .closed .envelope:focus-visible .seal { scale: 1.08 }
-.closed .hero-inner { visibility: hidden }
-.opening .envelope { pointer-events: none; animation: envelope-rock .92s ease-in-out both }
-.opening .seal { animation: lift-seal .72s var(--glide) both }
-.opening .band { animation: pull-band .95s .15s var(--glide) both }
-.opening .bow-left, .opening .tail-left { --ribbon-exit: -64vw; --ribbon-twist: -95deg }
-.opening .bow-right, .opening .tail-right { --ribbon-exit: 64vw; --ribbon-twist: 95deg }
-.opening .bow, .opening .tail { animation: loosen 1s .14s var(--glide) both }
-.opening .flap { animation: hinge 1.17s .68s var(--glide) both }
-.opening .pocket { animation: lower-pocket 1.32s 1.63s var(--glide) both }
-.opening .tap, .opening .cover-label { animation: vanish .28s ease both }
-@keyframes envelope-rock { 38% { transform: translateZ(-21px) rotateX(-2deg) } }
-@keyframes lift-seal {
-  42% { transform: translate3d(0,-5vh,75px) rotateY(-20deg) }
-  to { transform: translate3d(12vw,-15vh,145px) rotate3d(1,1,1,63deg); opacity: 0 }
-}
-@keyframes pull-band { to { transform: translate3d(104%,6vh,30px) skewY(12deg); opacity: 0 } }
-@keyframes loosen {
-  34% { translate: 0 7vh 35px; rotate: y 36deg }
-  to { translate: var(--ribbon-exit) 24vh 58px; rotate: y var(--ribbon-twist); opacity: 0 }
-}
-@keyframes hinge {
-  72% { transform: translateZ(4px) rotateX(144deg) }
-  to { transform: translateZ(4px) rotateX(170deg) translateY(8vh); opacity: 0 }
-}
-@keyframes lower-pocket {
-  30% { transform: translate3d(0,20vh,-12px) rotateX(-10deg) }
-  to { transform: translate3d(0,115vh,-145px) rotateX(-32deg); opacity: .5 }
-}
-@keyframes vanish { to { opacity: 0 } }
-
-main { background: #fcf5ee }
-.hero {
-  text-align: center; position: relative; display: grid; place-items: center; min-height: 100svh;
-  padding: clamp(30px, 6vw, 82px) 18px;
-  background: #f6e4dc; isolation: isolate;
-}
-.hero.closed::before, .hero.opening::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(160deg,#ae696b96,#f3c9b956 50%,#a9656f91), var(--art) center / cover;
-}
-.hero.opening::before { animation: vanish 1.3s 1.85s ease both }
-.hero-inner {
-  width: min(100%, 720px); min-height: min(77svh, 790px); display: grid; align-content: center; justify-items: center;
-  padding: 70px clamp(15px, 5vw, 80px); outline: 1px solid #aa786a; outline-offset: -12px;
-  background: linear-gradient(#fff7ee44, #fff7ee55), var(--art) center / cover, #fff8ed;
-  box-shadow: 0 20px 70px #74444829;
-}
-.hero-inner { position: relative; z-index: 2; }
-.opening .hero-inner { animation: card-reveal 3.55s both }
-@keyframes card-reveal {
-  0%, 37% { opacity: 0; transform: perspective(1200px) translate3d(0,24svh,-260px) rotateX(-25deg) rotateZ(-5deg) scale(.63) }
-  46% { opacity: 1; transform: perspective(1200px) translate3d(0,16svh,-185px) rotateX(-19deg) rotateZ(-4deg) scale(.72); animation-timing-function: cubic-bezier(.23,.62,.36,1) }
-  66% { transform: perspective(1200px) translate3d(0,-11svh,-115px) rotateX(-15deg) rotateZ(-4deg) scale(.8); animation-timing-function: cubic-bezier(.2,.64,.28,1) }
-  85% { transform: perspective(1200px) translate3d(0,-2svh,42px) rotateX(4deg) rotateZ(1deg) scale(1.01); animation-timing-function: cubic-bezier(.2,.64,.28,1) }
-  100% { opacity: 1; transform: perspective(1200px) translate3d(0,0,0) rotateX(0deg) rotateZ(0deg) scale(1) }
-}
-h1, h2, h3, blockquote, .invitation, .translation { font-family: var(--serif); font-weight: 500 }
-h1 {
-  color: var(--rose); margin: 1.1rem 0 .65rem; font-size: clamp(2.7rem, 8.6vw, 5rem);
-  line-height: .99; letter-spacing: -.035em; text-wrap: balance;
-}
+button:disabled { cursor: default }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px }
+p { line-height: 1.7 }
+.eyebrow { font-size: .875rem; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; font-weight: 400 }
+.hero { min-height: 100svh; position: relative; isolation: isolate; overflow: clip; text-align: center; background: #240d13; color: var(--ivory) }
+.silk-backdrop { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#21091244,#210912a8 45%,#21091266), url('/burgundy-silk.jpg') center / cover }
+.hero::after { content: ''; pointer-events: none; position: absolute; inset: 24px; border: 1px solid #d5b77c4d; z-index: 1 }
+.hero-inner { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5rem 6vw 3rem; }
+.hero-inner > * { position: relative; z-index: 2 }
+.bismillah { font-family: 'Noto Naskh Arabic', serif; font-size: 1.8rem; color: var(--gold); margin: 0 0 1.5rem }
+.hero-inner .eyebrow { color: #e4cda8 }
+h1,h2,h3 { font-family: var(--serif); font-weight: 400 }
+h1 { font-size: clamp(3.4rem,6.8vw,7rem); line-height: .99; letter-spacing: -.025em; margin: .3em 0 .2em; max-width: 950px }
+h1 span { display: block }
+h1 span:last-child { font-size: .83em }
+h1 em { display: block; font-size: .48em; color: var(--gold); line-height: 1.45 }
 h1:focus { outline: none }
-h1 em { display: block; font-size: .62em; margin: .25em 0; color: #9a6653 }
-.invitation { font-size: clamp(1.25rem, 4vw, 1.65rem); line-height: 1.3; margin: 1rem 0 }
-.ornament { font-size: 1.2rem; color: #95634d; display: flex; align-items: center; gap: 12px }
-.ornament::before,.ornament::after { content:''; width: 48px; height: 1px; background: #b9947d }
-.date { margin: 1rem 0 1.5rem }
-.subtle-link { text-underline-offset: 5px; text-decoration-color: #aa786a }
-.section { padding: clamp(62px, 11vw, 110px) 22px; text-align: center }
-.verse { background: #f8eae1 }
-blockquote[lang=ar] {
-  font-family: 'Noto Naskh Arabic', serif; line-height: 1.95; font-size: clamp(1.55rem, 5vw, 2.65rem);
-  max-width: 760px; margin: 0 auto 1.25rem; color: #754448;
-}
-.translation { font-size: 1.3rem; font-style: italic; max-width: 600px; margin: 0 auto 1.5rem; line-height: 1.45 }
-h2 { color: var(--rose); font-size: clamp(3rem, 8vw, 5.3rem); line-height: 1; margin: .25em 0 .45em }
-h3 { font-size: clamp(1.8rem, 5vw, 2.5rem); margin: 0 }
-.map { display: block; width: min(100%, 610px); height: clamp(240px, 55vw, 340px); margin: 2rem auto 1.5rem; border: 1px solid #ba9383; border-radius: 5px; background: #edddd2 }
-.pill, .sound {
-  display: inline-block; padding: .85rem 1.3rem; border-radius: 100px;
-  border: 1px solid transparent; background: #763f4a; color: #fff9f3;
-  font-size: .95rem; font-weight: 700; text-decoration: none; transition: background .22s;
-}
-.pill:hover { background: #582d38 }
-.rsvp { background: #f5e3dd }
-form, .reply { width: min(100%, 420px); margin: 1.5rem auto 0; display: grid; gap: 1rem }
-label { display: grid; gap: .4rem; text-align: left; font-weight: 600 }
-input, select, textarea { width: 100%; padding: .72rem .85rem; border: 1px solid #bd978b; border-radius: 4px; background: #fff9f3; color: #513532 }
-input:disabled { opacity: .52 }
-textarea { resize: vertical }
-.rsvp [role=status]:empty { display: none }
-footer { text-align: center; padding: 2rem 1rem 5rem; background: #fcf5ee }
-footer span { font: italic 2rem var(--serif) }
-footer p { margin: .2rem 0 }
-.sound { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; background: #fff8f0; border-color: #bd978b; color: #683d44; box-shadow: 0 5px 20px #724b4629; padding: .65rem .9rem; font-size: .875rem }
-@media (max-width: 480px) { .hero { padding-inline: 12px } .hero-inner { outline-offset: -8px } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important }
-}
-
-/* The garden fills the opening scene; separate foreground flowers move closer to the viewer. */
-.hero { padding: 0; overflow: clip; background: #e9c6b8 }
-.hero.closed::before, .hero.opening::before { z-index: 1 }
-.garden-scene, .garden-distance, .garden-light, .garden-flowers { position: absolute; inset: 0; pointer-events: none }
-.garden-scene { overflow: hidden }
-.garden-distance {
-  background: #d2ad99 url('/courtyard.jpg') center 54% / cover no-repeat;
-  transform: translate3d(0,var(--garden-shift,0px),0) scale(1.045);
-}
-.garden-light {
-  background: radial-gradient(ellipse 43% 76% at 50% 46%, #fff2dcf0 0%,#fff1dcbb 40%,#ffe9d655 72%,transparent),
-              linear-gradient(0deg,#392f2636,transparent 28%);
-}
-.garden-flowers {
-  z-index: 2; inset: auto auto -4% -3%; width: min(36vw, 560px); aspect-ratio: 1.36;
-  background: url('/roses.png') bottom left / contain no-repeat;
-  filter: drop-shadow(5px 15px 12px #42252752);
-  transform: translate3d(0,var(--flowers-shift,0px),0);
-}
-.closed .garden-flowers { visibility: hidden }
-.opening .garden-flowers { animation: flower-arrival 3.55s both }
-@keyframes flower-arrival { 0%,48% { opacity: 0; transform: translate3d(-7%,11%,0) scale(1.15) } 100% { opacity: 1; transform: none } }
-.hero-inner {
-  width: 100%; min-height: 100svh; padding: clamp(3rem,10vh,7rem) 5vw;
-  background: none; box-shadow: none; outline: none;
-}
-.hero-inner .eyebrow { color: #543633 }
-h1 { max-width: 13ch; font-size: clamp(3.45rem,6.4vw,7.1rem); color: #4c2a30; font-weight: 500; margin: .25em auto .15em; text-shadow: 0 1px 18px #fff0dd91 }
-h1 em { margin: .06em auto .12em; font-weight: 400; font-size: .53em }
-.hero .invitation { margin: .6em 0 .3em; color: #3c292b }
-.hero .date { margin: .8em 0 1.6em }
-.scroll-link { display: grid; justify-items: center; gap: 10px; color: #462b2c; font-weight: 600; text-decoration: none; font-size: .9rem }
-.scroll-link span { width: 1px; height: 28px; background: currentColor }
-.wedding-nav { position: sticky; top: 0; z-index: 4; padding: .8rem max(5vw,18px); background: #fbf4eefa; border-bottom: 1px solid #d9c4b6; display: flex; align-items: center; justify-content: space-between }
+.invitation { font-family: var(--serif); font-size: clamp(1.3rem,2.3vw,1.7rem); line-height: 1.4; color: #e9d9c3 }
+.date { border-block: 1px solid #d5b77c66; padding: .8rem 1rem; margin: 1rem 0 1.8rem }
+.scroll-link { display: grid; justify-items: center; gap: .8rem; text-decoration: none; color: #dfc8a4; font-size: .875rem }
+.scroll-link span { width: 1px; height: 24px; background: var(--gold) }
+.cover { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; color: var(--ivory); overflow: hidden }
+.curtain { position: absolute; top: 0; bottom: 0; width: 50.2%; background-image: linear-gradient(#230a1244,#230a1244),url('/burgundy-silk.jpg'); background-size: 200% 100%; box-shadow: 0 0 70px #090003; }
+.curtain-left { left: 0; background-position: left center; border-right: 1px solid #be985a66 }
+.curtain-right { right: 0; background-position: right center }
+.cover-content { position: relative; text-align: center; padding: 2rem; display: grid; justify-items: center }
+.cover-monogram { font-family: var(--serif); color: var(--gold); font-size: clamp(6rem,16vw,10rem); line-height: 1.1; margin: 2rem 0 0; letter-spacing: -.08em }
+.cover-monogram i { font-size: .45em; margin: 0 .13em }
+.cover-names { font: italic clamp(2rem,5vw,3.4rem) var(--serif); margin: 1.4rem 0 .7rem }
+.cover-date { font-size: .875rem; letter-spacing: .3em; color: #dfc8a4 }
+.open-invitation { margin-top: 2.6rem; padding: 1rem 2.6rem; color: var(--ivory); background: #240d1333; border: 1px solid var(--gold); font-size: .875rem; letter-spacing: .13em; text-transform: uppercase; transition: background .35s,color .35s }
+.open-invitation:hover { background: var(--gold); color: #240d13 }
+.closed .hero-inner { visibility: hidden }
+.opening .cover-content { animation: dissolve .65s ease both }
+.opening .curtain-left { animation: curtain-left 2.6s .35s var(--ease) both }
+.opening .curtain-right { animation: curtain-right 2.6s .35s var(--ease) both }
+.opening .hero-inner { animation: card-reveal 3s var(--ease) both }
+@keyframes dissolve { to { opacity: 0; transform: translateY(-15px) } }
+@keyframes curtain-left { to { transform: translateX(-105%) } }
+@keyframes curtain-right { to { transform: translateX(105%) } }
+@keyframes card-reveal { from { opacity: 0; transform: scale(.94) translateY(25px) } 35% { opacity: 0 } to { opacity: 1; transform: none } }
+.wedding-nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; background: #f6eee0f5; backdrop-filter: blur(12px); padding: 1rem 6vw; border-bottom: 1px solid #bd9c6544; color: var(--wine) }
 .wedding-nav div { display: flex; gap: clamp(1rem,4vw,3rem) }
-.wedding-nav a { text-decoration: none; font-size: .95rem }
+.wedding-nav a { text-decoration: none; font-size: .875rem }
 .wedding-nav a:hover { text-decoration: underline; text-underline-offset: .35em }
-.wedding-nav .monogram { font: 500 1.65rem var(--serif); color: #693d47 }
-.section { scroll-margin-top: 4rem }
-.verse { position: relative; isolation: isolate; overflow: hidden; color: #fce6d1; background: radial-gradient(ellipse at 50% 0%,#754a4b,#472e37 62%,#35292e); padding-block: clamp(5rem,11vw,10rem) }
-.verse::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--art) center / cover; mix-blend-mode: soft-light; opacity: .23 }
-.verse blockquote { color: #fff0dc }
-.verse .translation { margin-block: 1.4rem 2rem }
-.verse .subtle-link { text-decoration-color: #c9a38b }
-.celebration { display: grid; grid-template-columns: 1fr 1.15fr; gap: 6vw; align-items: center; text-align: left; padding-inline: max(7vw,24px); background: #fcf6ef }
-.celebration h2 { margin: .15em 0 .45em }
-.schedule { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; list-style: none; padding: .85rem 0; margin: 0 0 1.5rem; border-block: 1px solid #bea58f; width: fit-content }
-.schedule li { display: grid; gap: .18rem }
-.schedule time { font-weight: 600; white-space: nowrap }
-.celebration h3 { font-size: clamp(1.8rem,3vw,2.8rem) }
-.celebration .map { width: 100%; max-width: 700px; height: clamp(300px,32vw,465px); margin: 0; border-radius: 48% 48% 3px 3px; border: 4px double #bea58f; box-shadow: 0 20px 48px #694b4524 }
-.rsvp { background: linear-gradient(90deg,#fbefe6aa,#f9eae1eb 30% 70%,#fbefe6aa), var(--art) center / cover }
-.rsvp form { gap: 1.3rem }
-.sound { z-index: 5 }
+.wedding-nav .monogram { font: 1.75rem var(--serif) }
+.section { padding: clamp(5rem,10vw,9rem) max(6vw,24px); scroll-margin-top: 5rem }
+.verse { text-align: center; background: var(--ivory) }
+.verse-content { max-width: 850px; margin: auto }
+.verse-content::before { content: ''; display: block; width: 1px; height: 55px; background: #9b7844; margin: 0 auto 3rem }
+blockquote[lang=ar] { font-family: 'Noto Naskh Arabic',serif; font-size: clamp(1.65rem,3.7vw,2.55rem); line-height: 2; color: var(--wine); margin: 0 auto 2rem }
+.translation { font: italic 1.4rem/1.6 var(--serif); max-width: 640px; margin: 0 auto 2rem }
+.subtle-link { text-decoration-color: #a58048; text-underline-offset: .4em; color: #634729 }
+.celebration { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; align-items: center; background: #e9dfcf; }
+h2 { font-size: clamp(3.5rem,6vw,5.7rem); line-height: 1.03; margin: .25em 0 .5em; color: var(--wine) }
+h3 { font-size: clamp(2rem,3vw,2.8rem); line-height: 1.1; margin: 1rem 0 }
+.schedule { display: flex; flex-wrap: wrap; gap: 2rem 4rem; list-style: none; padding: 1.5rem 0; margin: 0 0 2rem; border-block: 1px solid #9e7c4666 }
+.schedule li { display: grid; gap: .5rem; font-size: .875rem }
+.schedule time { font: 2rem var(--serif); color: var(--wine); white-space: nowrap }
+.map { display: block; width: 100%; height: 470px; border: 1px solid #9e7c4688; background: #ded1bb; filter: saturate(.6); }
+.pill { display: inline-block; padding: 1rem 1.6rem; background: var(--wine); color: var(--ivory); border: 1px solid var(--wine); text-decoration: none; font-weight: 500; font-size: 1rem; transition: background .25s }
+.pill:hover { background: #652738 }
+.rsvp { text-align: center; color: var(--ivory); background: radial-gradient(ellipse at 50% 0%,#4a1b29,#240d13 80%) }
+.rsvp h2 { color: var(--ivory); max-width: 760px; margin-inline: auto }
+.rsvp .eyebrow { color: var(--gold) }
+.rsvp > p { color: #e1ceba }
+form,.reply { display: grid; gap: 1.5rem; width: min(100%,520px); margin: 3rem auto 0 }
+label { display: grid; gap: .7rem; text-align: left; font-size: 1rem; }
+input,select,textarea { width: 100%; padding: .9rem 1rem; border: 1px solid #b9986277; background: #ffffff08; color: var(--ivory); border-radius: 0; }
+select { appearance: none; background-image: linear-gradient(45deg,transparent 50%,#d5b77c 50%),linear-gradient(135deg,#d5b77c 50%,transparent 50%); background-position: calc(100% - 21px) 50%,calc(100% - 16px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.5rem }
+option { color: #352723; background: var(--ivory) }
+input:disabled { opacity: .4 }
+textarea { resize: vertical }
+.rsvp .pill { background: var(--gold); color: #240d13; border-color: var(--gold) }
+.rsvp .pill:hover { background: #e5c995 }
+.rsvp [role=status]:empty { display: none }
+footer { background: #240d13; color: #d5b77c; border-top: 1px solid #d5b77c33; text-align: center; padding: 3rem 1rem 6rem }
+footer span { font: italic 2.8rem var(--serif) }
+footer p { font-size: .875rem; letter-spacing: .12em }
+.sound { position: fixed; bottom: max(16px,env(safe-area-inset-bottom)); right: max(16px,env(safe-area-inset-right)); z-index: 8; border: 1px solid #b9986288; padding: .8rem 1rem; background: #240d13ed; color: var(--ivory); border-radius: 0; font-size: .875rem }
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .verse-content,.event-copy,.rsvp form { animation: unfold-section linear both; animation-timeline: view(); animation-range: entry 0% entry 85% }
-    @keyframes unfold-section { from { opacity: .3; transform: perspective(1100px) translateY(34px) rotateX(5deg) } to { opacity: 1; transform: none } }
-  }
+  .verse-content,.event-copy,.rsvp form { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35% }
+  @keyframes rise { from { opacity: .2; transform: translateY(30px) } to { opacity: 1; transform: none } }
 }
-@media (max-width: 680px) {
-  .garden-distance { background-position: 49% center }
-  .garden-light { background: radial-gradient(ellipse at 50% 43%,#fff1dded 0%,#fff1ddc4 48%,#ffe9d635 78%,transparent) }
-  .garden-flowers { width: 41vw; bottom: -1% }
-  .hero-inner { padding-inline: 6vw }
-  .hero-inner .eyebrow { font-size: .875rem; letter-spacing: .12em }
-  .celebration { grid-template-columns: 1fr; gap: 2rem }
-  .celebration .map { height: 320px }
+@media(max-width:680px) {
+  .hero::after { inset: 12px }
+  .hero-inner { padding: 3.5rem 7vw 2rem }
+  .hero-inner .eyebrow { letter-spacing: .1em }
+  h1 { font-size: clamp(3rem,12vw,4.8rem) }
+  .bismillah { font-size: 1.6rem; margin-bottom: 1rem }
+  .celebration { grid-template-columns: 1fr; gap: 3rem }
+  .map { height: 330px }
+  .cover-content .eyebrow { max-width: 230px }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
 }

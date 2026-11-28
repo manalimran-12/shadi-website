@@ -8,19 +8,17 @@ const mapQuery = encodeURIComponent(wedding.venue + ', ' + wedding.address)
 function Envelope({ onOpen, opening }) {
   return (
     <div className="cover">
-      <p className="eyebrow cover-label">The Barat invitation</p>
-      <button className="envelope" type="button" aria-label="Open the wedding invitation"
-        aria-disabled={opening} onClick={onOpen}>
-        <span className="pocket" />
-        <span className="flap"><span className="flap-face" /><span className="flap-lining" /></span>
-        <span className="ribbon band" />
-        <span className="ribbon bow bow-left" />
-        <span className="ribbon bow bow-right" />
-        <span className="ribbon tail tail-left" />
-        <span className="ribbon tail tail-right" />
-        <span className="seal" aria-hidden="true">N<span>&amp;</span>A</span>
-      </button>
-      <p className="tap">Tap the seal to open</p>
+      <div className="curtain curtain-left" aria-hidden="true" />
+      <div className="curtain curtain-right" aria-hidden="true" />
+      <div className="cover-content">
+        <p className="eyebrow">The wedding celebration of</p>
+        <div className="cover-monogram" aria-hidden="true">N<i>&amp;</i>A</div>
+        <p className="cover-names">Nawal &amp; Aamir</p>
+        <p className="cover-date">01 · 01 · 2027</p>
+        <button className="open-invitation" type="button" disabled={opening} onClick={onOpen}>
+          {opening ? 'Opening invitation' : 'Open invitation'}
+        </button>
+      </div>
     </div>
   )
 }
@@ -54,7 +52,8 @@ function RSVP() {
   }
   return (
     <section className="section rsvp" id="rsvp">
-      <h2>Kindly reply</h2>
+      <p className="eyebrow">We look forward to celebrating with you</p>
+      <h2>The pleasure of your company</h2>
       <p>RSVP via WhatsApp to the bride’s father.</p>
       <form onSubmit={prepare} onChange={() => { setMessage(''); setStatus('') }}>
         <label>Your name<input name="name" autoComplete="name" required maxLength={100} /></label>
@@ -88,31 +87,6 @@ function App() {
   const title = useRef(null)
   const hero = useRef(null)
 
-  useEffect(() => {
-    if (phase !== 'open') return
-    const scene = hero.current
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0
-    const paint = () => {
-      frame = 0
-      const distance = Math.min(Math.max(-scene.getBoundingClientRect().top, 0), scene.clientHeight)
-      scene.style.setProperty('--garden-shift', motion.matches ? '0px' : distance * .22 + 'px')
-      scene.style.setProperty('--flowers-shift', motion.matches ? '0px' : -distance * .12 + 'px')
-    }
-    const update = () => {
-      if (!frame) frame = requestAnimationFrame(paint)
-    }
-    paint()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    motion.addEventListener('change', update)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-      motion.removeEventListener('change', update)
-    }
-  }, [phase])
 
   useEffect(() => {
     document.body.classList.toggle('sealed', phase !== 'open')
@@ -122,12 +96,12 @@ function App() {
 
   useEffect(() => {
     if (phase !== 'opening') return
-    const timeout = window.setTimeout(() => setPhase('open'), 3750)
+    const timeout = window.setTimeout(() => setPhase('open'), 3000)
     return () => window.clearTimeout(timeout)
   }, [phase])
 
   function playMusic() {
-    audio.current.volume = 0.32
+    audio.current.volume = 0.4
     audio.current.play().catch(() => setPlaying(false))
   }
 
@@ -143,14 +117,14 @@ function App() {
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <main>
         <section className={'hero ' + phase} ref={hero} id="wedding">
-          <div className="garden-scene" aria-hidden="true"><div className="garden-distance" /><div className="garden-light" /></div>
-          <div className="garden-flowers" aria-hidden="true" />
+          <div className="silk-backdrop" aria-hidden="true" />
           {phase !== 'open' && <Envelope onOpen={open} opening={phase === 'opening'} />}
           <div className="hero-inner" inert={phase !== 'open'} onAnimationEnd={(event) => {
             if (event.target === event.currentTarget && event.animationName === 'card-reveal') setPhase('open')
           }}>
+            <p className="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
             <p className="eyebrow">Together with their families</p>
-            <h1 ref={title} tabIndex={-1}>{wedding.bride}<em>&amp;</em>{wedding.groom}</h1>
+            <h1 ref={title} tabIndex={-1}><span>{wedding.bride}</span><em>&amp;</em><span>{wedding.groom}</span></h1>
             <p className="invitation">request the pleasure of your company<br />at their Barat celebration</p>
 
             <p className="eyebrow date">{wedding.date}</p>
