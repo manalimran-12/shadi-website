@@ -153,8 +153,8 @@ function App() {
         <section className={'hero ' + phase} ref={hero} id="wedding">
           <div className="hero-inner" inert={phase !== 'open'}>
             <p className="bismillah">In the name of Allah,<br />the Most Gracious, the Most Merciful</p>
-            <p className="parents"><span>{wedding.father}</span><i>&amp;</i><span>{wedding.mother}</span></p>
-            <p className="invitation invitation-request">request the pleasure of your company<br />at the Barat celebration of their beloved daughter</p>
+            <p className="parents"><span>{wedding.mother}</span><i>&amp;</i><span>{wedding.father}</span></p>
+            <p className="invitation invitation-request">request the pleasure of your company<br />at the Barat celebration of our beloved daughter</p>
             <h1 ref={title} tabIndex={-1}><span>{wedding.bride}</span><em className="joining">with</em><span>{wedding.groom}</span></h1>
 
             <p className="eyebrow date">{wedding.date}</p>
@@ -181,10 +181,10 @@ function App() {
             </div>
             <div className="schedule">
               <article className="event reveal">
-                <p className="event-time">8<span>PM</span></p>
+                <p className="event-time">9<span>PM</span></p>
                 <h3>The arrival</h3>
                 <p>Join the family as we gather<br />to celebrate the bride and groom.</p>
-                <time dateTime="2027-01-01T20:00:00+05:00">Arrival at 8:00 PM</time>
+                <time dateTime="2027-01-01T20:00:00+05:00">Arrival at 9:00 PM</time>
               </article>
               <article className="event reveal">
                 <p className="event-time">10<span>PM</span></p>

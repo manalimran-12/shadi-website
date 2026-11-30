@@ -3,7 +3,7 @@ export const wedding = {
   groom: 'Muhammad Aamir Sheikh',
   date: 'Friday, 1 January 2027',
   schedule: [
-    { label: 'Arrival', time: '8:00 PM', dateTime: '20:00+05:00' },
+    { label: 'Arrival', time: '9:00 PM', dateTime: '21:00+05:00' },
     { label: 'Dinner', time: '10:00 PM', dateTime: '22:00+05:00' },
   ],
   venue: 'Samanzar Luxury Banquet',
