@@ -39,7 +39,7 @@ function SaveTheDate() {
       <div className="date-copy reveal">
         <p className="eyebrow">A new year. A beautiful beginning.</p>
         <h2>Save the date</h2>
-        <p className="section-intro">Join our family as we celebrate our daughter’s wedding<br />and the beginning of Nawal and Aamir’s life together.</p>
+        <p className="section-intro">Join the family as we celebrate Nawal’s wedding<br />and the beginning of Nawal and Aamir’s life together.</p>
         {remaining > 0 ? <div className="countdown" aria-label="Time until the Barat">
           {units.map(([label, value]) => <div key={label}><strong>{String(value).padStart(2, '0')}</strong><span>{label}</span></div>)}
         </div> : <p className="section-intro">With love from the bride’s family</p>}
@@ -153,8 +153,8 @@ function App() {
         <section className={'hero ' + phase} ref={hero} id="wedding">
           <div className="hero-inner" inert={phase !== 'open'}>
             <p className="bismillah">In the name of Allah,<br />the Most Gracious, the Most Merciful</p>
-            <p className="parents"><span>{wedding.mother}</span><i>&amp;</i><span>{wedding.father}</span></p>
-            <p className="invitation invitation-request">request the pleasure of your company<br />at the Barat celebration of our beloved daughter</p>
+            <p className="parents"><span>{wedding.father}</span></p>
+            <p className="invitation invitation-request">requests the pleasure of your company<br />at the Barat celebration of his beloved daughter</p>
             <h1 ref={title} tabIndex={-1}><span>{wedding.bride}</span><em className="joining">with</em><span>{wedding.groom}</span></h1>
 
             <p className="eyebrow date">{wedding.date}</p>

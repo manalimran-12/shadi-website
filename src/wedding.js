@@ -10,7 +10,6 @@ export const wedding = {
   address: 'D-52, Block N, North Nazimabad Town, Karachi',
   directions: 'https://maps.app.goo.gl/8qtUGkzySmNou82VA',
   father: 'Muhammad Imran Farooq',
-  mother: 'Muslima Imran',
   sisters: ['Manal Imran', 'Amna Imran'],
   // Drop your own copy of the instrumental "Lover" into public/ with this name.
   // Until it's there, the site falls back to the original soft piece.
