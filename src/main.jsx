@@ -153,8 +153,8 @@ function App() {
         <section className={'hero ' + phase} ref={hero} id="wedding">
           <div className="hero-inner" inert={phase !== 'open'}>
             <p className="bismillah">In the name of Allah,<br />the Most Gracious, the Most Merciful</p>
-            <p className="parents"><span>{wedding.father}</span></p>
-            <p className="invitation invitation-request">requests the pleasure of your company<br />at the Barat celebration of his beloved daughter</p>
+            <p className="parents"><span>{wedding.father}</span><i>&amp;</i><span>{wedding.mother}</span></p>
+            <p className="invitation invitation-request">request the pleasure of your company<br />at the Barat celebration of their beloved daughter</p>
             <h1 ref={title} tabIndex={-1}><span>{wedding.bride}</span><em className="joining">with</em><span>{wedding.groom}</span></h1>
 
             <p className="eyebrow date">{wedding.date}</p>
